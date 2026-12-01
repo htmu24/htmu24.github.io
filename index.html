@@ -35,6 +35,7 @@ nav a{text-decoration:none;font-weight:600;padding:8px 0;border-bottom:2px solid
 nav a:hover,nav a:focus-visible{border-color:var(--mag);outline:none}
 .hero{position:relative;height:min(78svh,640px);min-height:520px;border-bottom:1px solid var(--line)}
 .hero #topo{position:absolute;inset:0;width:100%;height:100%}
+.hero #topo text .sub{font-weight:400;fill:var(--mute)}
 .hero #topo text{font:600 14px Overpass,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px}
 .legend{position:absolute;left:max(5vw,16px);bottom:clamp(20px,4vw,48px);width:min(440px,46%);background:var(--panel);border:1.5px solid var(--ink);padding:24px 26px 20px}
 .legend h1{font-size:clamp(40px,5vw,60px)}
@@ -85,6 +86,18 @@ td.c,th.c{text-align:center;width:4.6em}
 tbody th{font-weight:600}
 .li{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none}
 .li:hover,.li:focus-visible{background:var(--mag);color:#fff;outline:none}
+.dash{display:block;width:100%;margin-top:22px;padding:0;border:1px solid var(--line);background:var(--panel);cursor:zoom-in}
+.dash:hover,.dash:focus-visible{border-color:var(--ink);outline:2px solid var(--mag);outline-offset:3px}
+.dash img{width:100%;height:auto}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:24px}
+.dgrid h4{font-size:20px;font-weight:800;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.parts{margin:0;padding:0;list-style:none}
+.parts li{padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);font-size:15.5px}
+.parts b{display:block;font-weight:800}
+.finds{margin:0 0 16px;padding-left:1.1em}
+.finds li{margin-bottom:8px}
+.note{background:var(--panel);border-left:4px solid var(--mag);padding:12px 14px;font-size:15px}
+@media(max-width:800px){.dgrid{grid-template-columns:minmax(0,1fr)}}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--mag)}
 .cap{font-size:14px;color:var(--mute);margin-top:10px}
 footer{border-top:1px solid var(--line)}
@@ -109,10 +122,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="legend">
     <h1>Husam T-Ahmed</h1>
     <div class="role">Spatial data analyst and cartographer</div>
-    <p>With a degree in geomatics engineering and time spent surveying in the field, I now turn location data into evidence for cities, clients and public agencies. Master of Spatial Analysis candidate at Toronto Metropolitan University.</p>
+    <p>I trained in geomatics engineering, measuring the world through survey instruments. Today I have traded the instrument for the dataset, using spatial analysis to understand people and place. Master of Spatial Analysis candidate at Toronto Metropolitan University.</p>
     <p style="margin:0 0 14px"><a class="li" href="https://www.linkedin.com/in/ahmedhusam/">Connect on LinkedIn</a></p>
     <div class="key">
-      <svg viewBox="0 0 34 14"><path d="M17 2 L25 13 L9 13 Z" fill="currentColor"/></svg><span>Control station: a stop along the way</span>
+      <svg viewBox="0 0 34 14"><rect x="9" y="1" width="16" height="12" rx="2" fill="#fff" stroke="currentColor" stroke-width="1.6"/></svg><span>Station: a stop along the way</span>
       <svg viewBox="0 0 34 14"><path d="M1 7 H33" stroke="#d6127e" stroke-width="2.5" stroke-dasharray="5 4"/></svg><span>Traverse: the path between them</span>
     </div>
   </div>
@@ -145,7 +158,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div class="stop"><i></i>
         <h4>A change of course</h4>
         <div class="org">Adapting the plan</div>
-        <p>An unplanned physical disability meant fieldwork was no longer possible. Instead of leaving geomatics, I took my skills from the instrument to the dataset. The experience also shaped the questions I ask, including the mobility and access themes in my research.</p>
+        <p>An unplanned physical disability meant fieldwork was no longer possible. Rather than leave geomatics behind, I moved into spatial data analytics. The experience also shaped the questions I ask, including the mobility and access themes in my research.</p>
       </div>
       <div class="stop"><i></i>
         <h4>Data Analyst, Geodemography</h4>
@@ -158,7 +171,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <section class="band sea" id="gallery"><div class="wrap">
   <h2>Map gallery</h2>
-  <p class="lede" style="margin-top:14px">Three projects from the MSA program, each answering a different question about place. Select any map to view it full size.</p>
+  <p class="lede" style="margin-top:14px">Three projects from the MSA program, each answering a different question about place. Select any map or the dashboard to view it full size.</p>
   <div id="projects"></div>
 </div></section>
 
@@ -203,16 +216,12 @@ const projects=[
   maps:[['arctic-1','Then and now: September ice, 1980 vs 2026','Average September extent in 1980 (teal) beneath 2026 (dark blue), with the 1981 to 2010 median ice edge in pink. The pale band is summer ice that no longer exists.'],
         ['arctic-2','The shrinking summer ice edge, 1980 to 2026','September ice edges for 1980, 2000 and 2026 shaded light to dark, with the 2012 record low as a dashed red line: a step down to 2007, then a low plateau.'],
         ['arctic-3','One year of Arctic ice: winter vs summer 2026','March 2026 ice (light) with September 2026 ice (dark) on top. The band between them, about the area of Canada, melted in a single summer.']]},
- {id:'tps',title:'Transit-associated crime on the TTC subway network',
-  course:'Client project for the Toronto Police Service, SA8904 GIS Project Management Applications (Fall 2026). Instructor: Dr. Lu Wang. Team: Mursal Abadi, Husam Ahmed, Elijah Major, Erika Raimondo, Yiqing Wang',
-  text:'The Toronto Police Service links crime to subway stations with a fixed 400 m buffer around each station. Our team tested that rule against walking distance on the pedestrian network, mapped when and where incidents concentrate, modelled urban activity, and delivered an automated pipeline with a live dashboard.',
-  figs:[['13,239','Community Safety Indicator events, 2014 to 2026'],['2,321','events in overlapping buffers resolved by walking distance'],['39%','more assaults reported by day than at night']],
-  maps:[['tps-network','Euclidean distance vs pedestrian network coverage','400 m straight-line buffers compared with true walking catchments. Network catchments cut station assignments by about 6%, by up to 89% at Lawrence West.'],
-        ['tps-daynight','Daytime vs nighttime assault concentrations, 2014 to 2025','A diverging surface showing where assaults lean toward day or night, revealing localized nighttime hotspots despite higher daytime totals.'],
-        ['tps-kde','Spatial concentrations of transit-associated crime, 2014 to 2025','Kernel density surface showing peaks at Bloor-Yonge and TMU and along the Bloor-Danforth corridor, with secondary clusters at Finch, Kennedy and Eglinton.'],
-        ['tps-bivariate','Crime concentration and population density, 2025','Bivariate Census Tract map showing where dense population and high crime coincide, and where they diverge.'],
-        ['tps-suitability','Urban activity suitability, 2025','AHP-weighted overlay of population, points of interest, pedestrian network, streetlights and sidewalk construction. Green marks the highest activity.'],
-        ['tps-dashboard','TTC Transit Safety Dashboard','ArcGIS Dashboard that reads the pipeline output directly, with linked filters by station, division, offence, date and hour.']]}
+ {id:'tps',title:'TTC Transit Safety Dashboard',
+  course:'Client project for the Toronto Police Service, SA8904 GIS Project Management Applications (Fall 2026). Instructor: Dr. Lu Wang',
+  text:'The Toronto Police Service links crime to subway stations with a fixed 400 m buffer, which leaves events in overlapping buffers with more than one possible station. Our team built an automated pipeline that settles those cases by walking distance on the pedestrian network, then published the results to a live ArcGIS Dashboard so analysts can explore where and when transit-associated crime happens.',
+  figs:[['13.2k','events and 15k offences, 2014 to 2026'],['2,321','events (18%) assigned by walking distance'],['15:00','hour when occurrences peak']],
+  feature:true,
+  maps:[['tps-dashboard','TTC Transit Safety Dashboard','ArcGIS Dashboard built on the pipeline\u2019s hosted output layer, with a linked filter panel, seven summary indicators, five charts and an interactive map.']]}
 ];
 const methods=[
  {t:'MRP: double burden',s:'Spatial statistics and areal interpolation',
@@ -221,12 +230,10 @@ const methods=[
      ['Index','Principal component analysis (Kaiser criterion) to build a Transport Constraint Index'],
      ['ESDA','GeoDa with Queen contiguity: global and bivariate Moran’s I, LISA clusters with 999 permutations'],
      ['Models','OLS with full diagnostics, robust Lagrange Multiplier tests, then a spatial lag or error model by maximum likelihood']]},
- {t:'TPS: transit safety',s:'Network analysis, automation and dashboards',
-  d:[['Data','TPS Community Safety Indicators (geomasked), TTC stations, City of Toronto Pedestrian Network via the Open Data API, SimplyAnalytics population'],
-     ['Network','Pedestrian graph in Python (GeoPandas, Shapely, NetworkX); multi-source Dijkstra to the nearest station; SciPy cKDTree snapping; 1.2 m/s walk times'],
-     ['Automation','Custom ArcPy Python toolbox: parameterized buffers, one-to-many spatial join, Near-based reassignment; ModelBuilder for raster steps'],
-     ['Analysis','Kernel density, day/night difference surfaces, bivariate mapping, AHP pairwise weighting and weighted sum, zonal statistics'],
-     ['Stats + web','Pearson correlation and multiple regression in SPSS; ArcGIS Dashboards fed by the hosted output layer']]},
+ {t:'TPS: transit safety dashboard',s:'Automation and web dashboards, with supporting spatial analysis',
+  d:[['Dashboard','ArcGIS Dashboards on a hosted feature layer: linked filters, indicators, charts and map'],
+     ['Pipeline','Pedestrian network in Python (GeoPandas, NetworkX, multi-source Dijkstra) and a custom ArcPy toolbox for buffers, spatial joins and reassignment'],
+     ['Supporting','Kernel density, day/night comparison, bivariate mapping, AHP suitability in ModelBuilder, and regression in SPSS']]},
  {t:'Arctic sea ice',s:'Cartographic design and science communication',
   d:[['Data','NSIDC Sea Ice Index v4 (G02135): monthly extent shapefiles, median ice edges and extent spreadsheets'],
      ['Projection','NSIDC Polar Stereographic North (EPSG:3411)'],
@@ -236,21 +243,37 @@ const methods=[
   d:[['Segmentation','PRIZM, which sorts every Canadian postal code into 67 lifestyle segments, grouped into 20 social groups and 8 lifestage groups'],
      ['Profiling','Geocoding and segment-coding client customer files, then comparing them to a market benchmark with penetration and index scores to find best customers'],
      ['Markets','Trade area analysis for site selection, competition and cannibalization using DemoStats estimates and projections, HouseholdSpend and DaytimePop'],
+     ['Tools','Alteryx workflows for data preparation and blending, ArcGIS Pro for spatial analysis and mapping, and Python for automation and analysis'],
      ['Delivery','Analysis in the ENVISION platform, turned into client-ready maps, reports and recommendations']]}
 ];
 const tools=[
- ['ArcGIS Pro mapping and layouts',1,1,1,0],['ArcPy and Python toolboxes',0,1,0,0],['Python (GeoPandas, NetworkX, SciPy)',0,1,0,0],
- ['ModelBuilder',0,1,0,0],['ArcGIS Dashboards',0,1,0,0],['GeoDa',1,0,0,0],['SPSS',1,1,0,0],['Alteryx',1,0,0,0],
+ ['ArcGIS Pro mapping and layouts',1,1,1,1],['ArcPy and Python toolboxes',0,1,0,0],['Python',0,1,0,1],
+ ['ModelBuilder',0,1,0,0],['ArcGIS Dashboards',0,1,0,0],['GeoDa',1,0,0,0],['SPSS',1,1,0,0],['Alteryx',1,0,0,1],
  ['Spatial autocorrelation (Moran’s I, LISA)',1,0,0,0],['Spatial regression',1,0,0,0],['Kernel density estimation',0,1,0,0],
  ['Network analysis',0,1,0,0],['Multi-criteria analysis (AHP)',0,1,0,0],['Bivariate mapping',1,1,0,0],
  ['Areal interpolation',1,0,0,0],['Polar projections and remote sensing data',0,0,1,0],['Map series and briefing design',0,0,1,0],
  ['PRIZM segmentation',0,0,0,1],['DemoStats and CommunityLife data',1,0,0,1],['ENVISION and trade area analysis',0,0,0,1],['Customer profiling and index scores',0,0,0,1]
 ];
 const dims={'mrp-bivariate':[1542,998],'mrp-ttc':[1539,996],'mrp-wards':[1539,996],'arctic-1':[1247,1613],'arctic-2':[1244,1610],'arctic-3':[1275,1650],'tps-network':[1800,1165],'tps-daynight':[1800,1165],'tps-kde':[1800,1165],'tps-bivariate':[1800,1165],'tps-suitability':[1800,1135],'tps-dashboard':[1800,821]};
+const dparts=[['Filter panel (1)','Narrow everything by station, TPS division, CSI category, location type, neighbourhood, date and time of day. Every element responds together.'],
+ ['Totals (2, 3)','13.2k events and 15k offences. One event can include several offences, so events are counted once.'],
+ ['Classification (4 to 6)','6,665 events sit inside a single station\u2019s 400 m buffer, 4,253 are beyond 400 m from any station, and 2,321 in overlapping buffers are assigned by walking distance.'],
+ ['Context (7, 8)','8.3k events on the subway and 1.8k offences involving a weapon.'],
+ ['Charts (9, 11 to 14)','Occurrences by assigned station, hour, offence type, month and police division.'],
+ ['Map (10)','Zoom, pan and select single occurrences to read their attributes. The charts update to match the area in view.'],
+ ['Always current','The dashboard reads the pipeline\u2019s hosted output layer, so rerunning the pipeline refreshes every element without rebuilding the dashboard.']];
+const dfinds=['Wellesley and Dupont record the most occurrences of any station.','Assault accounts for most offences.','Occurrences climb through the day and peak around 15:00, which can inform when patrols or station staff are most needed.','Division 53 records the most occurrences of any police division.','About 18% of events (2,321) needed the pedestrian network step to get a single station. Without it they would go to whichever overlapping station matched first.'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const all=[];
 document.getElementById('projects').innerHTML=projects.map(p=>{
   const items=p.maps.map(m=>{const i=all.length;all.push(m);return `<button data-i="${i}" aria-label="View ${esc(m[1])}"><img src="img/${m[0]}.jpg" alt="${esc(m[1])}" width="${dims[m[0]][0]}" height="${dims[m[0]][1]}"><figcaption>${esc(m[1])}</figcaption></button>`}).join('');
+  if(p.feature){const m=p.maps[0],i=all.length-1;
+  return `<article class="proj" id="p-${p.id}"><div class="phead"><div><h3 style="font-size:clamp(24px,2.6vw,30px)">${esc(p.title)}</h3><div class="course">${esc(p.course)}</div><p>${esc(p.text)}</p></div><div class="figs">${p.figs.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div></div>
+  <button class="dash" data-i="${i}" aria-label="View ${esc(m[1])} full size"><img src="img/${m[0]}.jpg" alt="${esc(m[1])}" width="${dims[m[0]][0]}" height="${dims[m[0]][1]}"></button>
+  <p class="cap">Select the dashboard to view it full size. Numbers in the list below match the labels on the screenshot.</p>
+  <div class="dgrid"><div><h4>How it works</h4><ol class="parts">${dparts.map(d=>`<li><b>${esc(d[0])}</b>${esc(d[1])}</li>`).join('')}</ol></div>
+  <div><h4>What it shows</h4><ul class="finds">${dfinds.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>
+  <h4 style="margin-top:22px">Behind the dashboard</h4><p>The pipeline also fed supporting analyses in the full report: kernel density hotspots, a day versus night comparison, bivariate population mapping and an urban activity suitability model.</p></div></div></article>`}
   return `<article class="proj" id="p-${p.id}"><div class="phead"><div><h3 style="font-size:clamp(24px,2.6vw,30px)">${esc(p.title)}</h3><div class="course">${esc(p.course)}</div><p>${esc(p.text)}</p></div><div class="figs">${p.figs.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div></div>
   <div class="strip" id="s-${p.id}">${items}</div><div class="sbar"><button data-s="${p.id}" data-d="-1" aria-label="Scroll maps left">&#8592;</button><button data-s="${p.id}" data-d="1" aria-label="Scroll maps right">&#8594;</button></div></article>`}).join('');
 document.getElementById('mcards').innerHTML=methods.map(m=>`<div class="m"><h3>${esc(m.t)}</h3><div class="sub">${esc(m.s)}</div><dl>${m.d.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl></div>`).join('');
@@ -274,7 +297,9 @@ lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
 
 const svg=document.getElementById('topo');
-const stations=[['FAU Geomatics',.54,.24,.12,.30],['Field surveying',.66,.64,.37,.70],['Environics Analytics',.79,.30,.63,.32],['TMU MSA',.93,.62,.88,.68]];
+const stations=[['BSc in Geomatics Engineering',.52,.24,.19,.22,['BSc in','Geomatics Eng.'],'logo-fau',''],['Land Surveying',.64,.64,.40,.64,['Land','Surveying'],'logo-survey',''],['Environics Analytics',.78,.26,.63,.20,['Environics','Analytics','Data Analyst'],'logo-ea','Data Analyst, Geodemography'],['Master of Spatial Analysis',.92,.62,.81,.64,['Master of','Spatial Analysis'],'logo-tmu','']];
+const logos={};
+stations.forEach(s=>{if(!s[6])return;const im=new Image();im.onload=()=>{logos[s[6]]=im.naturalWidth/im.naturalHeight;draw()};im.src='img/'+s[6]+'.png'});
 function field(x,y){
   return 1.1*Math.exp(-((x-.3)**2/.05+(y-.35)**2/.06))+.9*Math.exp(-((x-.72)**2/.04+(y-.6)**2/.08))+.6*Math.exp(-((x-.95)**2/.03+(y-.15)**2/.04))
    +.12*Math.sin(x*11+y*4)+.08*Math.cos(y*13-x*6)+.25*x;
@@ -301,9 +326,16 @@ function draw(){
   const pts=stations.map(s=>narrow?[s[3]*W,s[4]*H]:[s[1]*W,s[2]*H]);
   const route='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
   let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
-  const lab=stations.map((s,i)=>{const[x,y]=pts[i];const anc=i===0?'start':i===stations.length-1?'end':'middle';
-    const name=narrow?s[0].replace('Environics Analytics','Environics').replace('Field surveying','Surveying'):s[0];
-    return `<path d="M${x} ${y-9}L${x+9} ${y+7}L${x-9} ${y+7}Z" fill="var(--ink)"/><circle cx="${x}" cy="${y+2}" r="2.2" fill="var(--bg)"/><text x="${x+(anc==='start'?-8:anc==='end'?8:0)}" y="${y+28}" text-anchor="${anc}">${esc(name)}</text>`}).join('');
+  const lab=stations.map((s,i)=>{const[x,y]=pts[i];const anc='middle';
+    const asp=s[6]&&logos[s[6]];let mark,off=28;const big=s[6]==='logo-fau';
+    if(asp){const mw=narrow?(big?84:68):(big?150:128),mh=narrow?(big?44:30):(big?76:50);let h=mh,w=h*asp;if(w>mw){w=mw;h=w/asp}
+      const bw=w+10,bh=h+10;off=bh/2+18;
+      mark=`<rect x="${(x-bw/2).toFixed(1)}" y="${(y-bh/2).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="#fff" stroke="var(--ink)" stroke-width="1.5"/><image href="img/${s[6]}.png" x="${(x-w/2).toFixed(1)}" y="${(y-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" preserveAspectRatio="xMidYMid meet"/>`}
+    else mark=`<path d="M${x} ${y-9}L${x+9} ${y+7}L${x-9} ${y+7}Z" fill="var(--ink)"/><circle cx="${x}" cy="${y+2}" r="2.2" fill="var(--bg)"/>`;
+    const est=Math.max(s[0].length,(s[7]||'').length)*7.6/2;const tx=Math.max(est+4,Math.min(x,W-est-4));
+    const txt=narrow?`<text x="${x}" y="${y+off}" text-anchor="middle">${s[5].map((l,k)=>`<tspan x="${x}" dy="${k?16:0}"${k===2?' class="sub"':''}>${esc(l)}</tspan>`).join('')}</text>`
+      :`<text x="${tx}" y="${y+off}" text-anchor="${anc}">${esc(s[0])}${s[7]?`<tspan class="sub" x="${tx}" dy="17">${esc(s[7])}</tspan>`:''}</text>`;
+    return mark+txt}).join('');
   svg.innerHTML=`<rect width="${W}" height="${H}" fill="var(--bg)"/><path d="${thin}" fill="none" stroke="var(--brown)" stroke-opacity=".45" stroke-width=".8"/><path d="${thick}" fill="none" stroke="var(--brown)" stroke-opacity=".85" stroke-width="1.5"/>
   <path id="route" d="${route}" fill="none" stroke="var(--mag)" stroke-width="3" stroke-dasharray="8 6" style="--len:${len.toFixed(0)}"/>${lab}`;
 }
